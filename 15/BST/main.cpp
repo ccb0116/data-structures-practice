@@ -62,7 +62,7 @@ void in_order(bi_node *p){
 
 
 
-bool init_BST(bi_node **p){ //傳*p的地址過來，要用**p接
+void init_BST(bi_node **p){ //傳*p的地址過來，要用**p接
     int i;
     *p = nullptr;
     //scanf("%d",&i);
