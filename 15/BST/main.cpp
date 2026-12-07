@@ -36,10 +36,8 @@ bool BST_insert(bi_node **p,element_data q){
 void init_BST(bi_node **p){
     int i;
     *p= nullptr;
-    scanf("%d",&i);
-    while (i!=0){
+    while (scanf("%d", &i) == 1 && i != 0){
         BST_insert(p,i);
-        scanf("%d",&i);
     }
 }
 
@@ -57,27 +55,9 @@ void in_order(bi_node *p){
         return;
     }
     in_order(p->lchild);
-    printf("%d\n ", p->data);
+    printf("%d\n", p->data);
     in_order(p->rchild);
 }
-
-//void init_BST(bi_node *p){
-//    int i;
-//    bi_node *s; //s指向新结点
-//    scanf("%d",&i);
-//    while (i!=0) {
-//        p = (bi_node*) calloc(1,sizeof(bi_node));
-//        p->data = i;
-//        scanf("%d",&i);
-//        if(i<p->data){
-//            s = (bi_node*) calloc(1,sizeof (bi_node));
-//            s->data=i;
-//            p->lchild =s;
-//        } else if(i>p->data){
-//        }
-//    }
-//}
-
 
 int main() {
     bi_node *p;
