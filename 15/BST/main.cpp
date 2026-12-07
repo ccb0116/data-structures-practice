@@ -1,45 +1,46 @@
 #include <stdio.h>
 #include <stdlib.h>
-typedef int element_data;
 
 typedef struct bi_node{
-    element_data data;
-    struct bi_node *lchild,*rchild;
-}bi_node;
+    int data;
+    bi_node *lchild,*rchild;
+};
 
-bool BST_insert(bi_node **p,element_data q){
-    bi_node *parent = nullptr;
+bool insert_BST (bi_node **p, int i) {
+    bi_node *s = (bi_node *) malloc(sizeof(bi_node));
+    if (s == nullptr) {
+        return false; // 申請空間失敗
+    }
+    s->data = i;
+    s->lchild = nullptr;
+    s->rchild = nullptr;  // 節點初始化
+
+    if (*p == nullptr) {
+        *p = s;
+        return true; //傳空樹進來，新節點為樹根
+    }
     bi_node *current = *p;
-    while (current != nullptr) {
-        parent = current;
-        if (q < current->data) {
-            current = current->lchild;
+
+    while (true) {
+        if (i < current->data) {
+            if (current->lchild == nullptr) {
+                current->lchild = s;       // 左邊是空的，直接接上
+                return true;
+            }
+            current = current->lchild;     // 左邊已有結點，往左走
         } else {
-            current = current->rchild;
+            if (current->rchild == nullptr) {
+                current->rchild = s;       // 右邊是空的，直接接上
+                return true;
+            }
+            current = current->rchild;     // 右邊已有結點，往右走
         }
     }
-    bi_node  *s = (bi_node*) calloc(1,sizeof(bi_node));
-    if(s == nullptr){
-        return false;
-    }
-    s->data = q;
-    if(parent == nullptr){
-        *p = s;
-    } else if (q < parent->data){
-        parent->lchild = s;
-    } else {
-        parent->rchild = s;
-    }
-    return true;
-    }
-
-void init_BST(bi_node **p){
-    int i;
-    *p= nullptr;
-    while (scanf("%d", &i) == 1 && i != 0){
-        BST_insert(p,i);
-    }
 }
+
+
+
+
 
 void free_BST(bi_node *p){
     if (p == nullptr){
@@ -57,6 +58,17 @@ void in_order(bi_node *p){
     in_order(p->lchild);
     printf("%d\n", p->data);
     in_order(p->rchild);
+}
+
+
+
+bool init_BST(bi_node **p){ //傳*p的地址過來，要用**p接
+    int i;
+    *p = nullptr;
+    //scanf("%d",&i);
+    while (scanf("%d",&i) ==1 && i!=0){ // 成功寫入並且寫入值不為0，進入while迴圈
+        insert_BST(p,i); //傳 insert_BST(*p,i)，*p會傳成 nullptr
+    }
 }
 
 int main() {
